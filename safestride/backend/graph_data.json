@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {"id": "N1", "name": "Main Gate", "lat": 28.36750, "lng": 77.31550},
+    {"id": "N2", "name": "Commercial Road North", "lat": 28.36764, "lng": 77.31570},
+    {"id": "N3", "name": "North Side Street", "lat": 28.36738, "lng": 77.31588},
+    {"id": "N4", "name": "Alley Entrance", "lat": 28.36768, "lng": 77.31590},
+    {"id": "N5", "name": "Market Junction", "lat": 28.36768, "lng": 77.31596},
+    {"id": "N6", "name": "Central Junction", "lat": 28.36746, "lng": 77.31602},
+    {"id": "N7", "name": "Parkside Crossing", "lat": 28.36740, "lng": 77.31612},
+    {"id": "N8", "name": "Alley Exit", "lat": 28.36758, "lng": 77.31630},
+    {"id": "N9", "name": "Shopfront Street", "lat": 28.36760, "lng": 77.31618},
+    {"id": "N10", "name": "Community Plaza", "lat": 28.36778, "lng": 77.31608},
+    {"id": "N11", "name": "Metro Approach", "lat": 28.36754, "lng": 77.31642},
+    {"id": "N12", "name": "Metro Station", "lat": 28.36750, "lng": 77.31652}
+  ],
+  "edges": [
+    {"from": "N1", "to": "N2", "base_lighting": 0.9, "has_cctv": true, "walkable": true},
+    {"from": "N2", "to": "N5", "base_lighting": 0.9, "has_cctv": true, "walkable": true},
+    {"from": "N5", "to": "N9", "base_lighting": 0.9, "has_cctv": true, "walkable": true},
+    {"from": "N9", "to": "N11", "base_lighting": 0.9, "has_cctv": true, "walkable": true},
+    {"from": "N11", "to": "N12", "base_lighting": 0.9, "has_cctv": true, "walkable": true},
+    {"from": "N1", "to": "N4", "base_lighting": 0.2, "has_cctv": false, "walkable": true},
+    {"from": "N4", "to": "N8", "base_lighting": 0.2, "has_cctv": false, "walkable": true},
+    {"from": "N8", "to": "N12", "base_lighting": 0.2, "has_cctv": false, "walkable": true},
+    {"from": "N2", "to": "N3", "base_lighting": 0.55, "has_cctv": false, "walkable": true},
+    {"from": "N3", "to": "N4", "base_lighting": 0.45, "has_cctv": false, "walkable": true},
+    {"from": "N2", "to": "N6", "base_lighting": 0.6, "has_cctv": false, "walkable": true},
+    {"from": "N5", "to": "N6", "base_lighting": 0.7, "has_cctv": true, "walkable": true},
+    {"from": "N6", "to": "N7", "base_lighting": 0.5, "has_cctv": false, "walkable": true},
+    {"from": "N7", "to": "N8", "base_lighting": 0.35, "has_cctv": false, "walkable": true},
+    {"from": "N5", "to": "N10", "base_lighting": 0.7, "has_cctv": true, "walkable": true},
+    {"from": "N9", "to": "N10", "base_lighting": 0.75, "has_cctv": true, "walkable": true},
+    {"from": "N10", "to": "N11", "base_lighting": 0.8, "has_cctv": true, "walkable": true},
+    {"from": "N7", "to": "N10", "base_lighting": 0.5, "has_cctv": false, "walkable": true},
+    {"from": "N3", "to": "N6", "base_lighting": 0.5, "has_cctv": false, "walkable": true},
+    {"from": "N4", "to": "N7", "base_lighting": 0.3, "has_cctv": false, "walkable": true}
+  ]
+}

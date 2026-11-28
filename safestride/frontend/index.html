@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151b">
+    <title>SafeStride — Safer routes, together</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    >
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="map" aria-label="Map for comparing safe walking routes"></div>
+
+      <aside id="sidebar" aria-labelledby="app-title">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">S</div>
+          <div>
+            <p class="eyebrow">Safer streets, together</p>
+            <h1 id="app-title">SafeStride</h1>
+          </div>
+        </header>
+
+        <section class="panel-section" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">Plan your walk</h2>
+          <label for="start-select">Starting point</label>
+          <select id="start-select" disabled>
+            <option value="">Loading places…</option>
+          </select>
+
+          <label for="end-select">Destination</label>
+          <select id="end-select" disabled>
+            <option value="">Loading places…</option>
+          </select>
+
+          <div class="hour-heading">
+            <label for="hour-slider">Time of travel</label>
+            <span id="hour-label" aria-live="polite">10:00 PM</span>
+          </div>
+          <input type="range" id="hour-slider" min="0" max="23" value="22">
+          <div class="range-ends" aria-hidden="true"><span>12 AM</span><span>11 PM</span></div>
+
+          <button id="find-route-btn" class="button button-primary" type="button" disabled>
+            Compare routes
+          </button>
+          <p id="route-message" class="inline-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel-section routes-section" aria-labelledby="routes-heading">
+          <div class="section-heading">
+            <h2 id="routes-heading">Your route options</h2>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+
+          <article id="fastest-card" class="route-card route-card-fastest" aria-label="Fastest route">
+            <div class="route-card-heading">
+              <span class="route-icon route-icon-fastest" aria-hidden="true">↗</span>
+              <div><h3>Fastest</h3><p>Shortest walking time</p></div>
+              <span class="route-badge">QUICK</span>
+            </div>
+            <dl class="route-metrics">
+              <div><dt>Distance</dt><dd data-metric="distance">—</dd></div>
+              <div><dt>ETA</dt><dd data-metric="eta">—</dd></div>
+              <div><dt>Safety</dt><dd data-metric="safety">—</dd></div>
+            </dl>
+          </article>
+
+          <article id="safest-card" class="route-card route-card-safest" aria-label="Safest route">
+            <div class="route-card-heading">
+              <span class="route-icon route-icon-safest" aria-hidden="true">✦</span>
+              <div><h3>Safest</h3><p>Safety-first streets</p></div>
+              <span class="route-badge route-badge-safe">SAFER</span>
+            </div>
+            <dl class="route-metrics">
+              <div><dt>Distance</dt><dd data-metric="distance">—</dd></div>
+              <div><dt>ETA</dt><dd data-metric="eta">—</dd></div>
+              <div><dt>Safety</dt><dd data-metric="safety">—</dd></div>
+            </dl>
+            <button id="select-safest-btn" class="button button-secondary" type="button" disabled>
+              Select safest route
+            </button>
+          </article>
+
+          <button id="start-walk-btn" class="button button-walk" type="button" disabled>
+            <span aria-hidden="true">◎</span> Start live walk
+          </button>
+          <div id="walk-status" class="walk-status" role="status" aria-live="polite">
+            Compare routes to begin your walk.
+          </div>
+        </section>
+
+        <p class="map-hint"><span aria-hidden="true">＋</span> Tap anywhere on the map to add a safety report</p>
+      </aside>
+
+      <div id="deviation-alert" class="deviation-alert" role="alert" hidden>
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>You’ve left your route</strong>
+          <p id="deviation-coordinates">Checking your location…</p>
+        </div>
+      </div>
+
+      <section id="audit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="audit-title" hidden>
+        <div class="audit-dialog">
+          <button id="close-audit-btn" class="close-button" type="button" aria-label="Close report form">×</button>
+          <p class="eyebrow">Help your community</p>
+          <h2 id="audit-title">Add a safety pin</h2>
+          <p class="dialog-copy">Share what this spot is like so others can make informed choices.</p>
+
+          <label for="audit-tag">What did you notice?</label>
+          <select id="audit-tag">
+            <option value="unlit">Poorly lit</option>
+            <option value="isolated">Isolated area</option>
+            <option value="harassment">Harassment concern</option>
+            <option value="well_lit">Well lit</option>
+            <option value="safe_haven">Safe haven nearby</option>
+          </select>
+
+          <div class="hour-heading severity-heading">
+            <label for="audit-severity">Severity</label>
+            <span id="severity-label">3 / 5</span>
+          </div>
+          <input type="range" id="audit-severity" min="1" max="5" value="3">
+          <div class="range-ends" aria-hidden="true"><span>Low</span><span>High</span></div>
+          <p id="audit-location" class="location-readout"></p>
+          <p id="audit-message" class="inline-message" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button id="cancel-audit-btn" class="button button-quiet" type="button">Cancel</button>
+            <button id="submit-audit-btn" class="button button-primary" type="button">Submit pin</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
